@@ -1,0 +1,161 @@
+.lock-screen {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #1a0030 0%, #0a0010 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff69b4, #ff1493, transparent);
+  opacity: 0;
+  animation: twinkle linear infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 0.8; transform: scale(1); }
+}
+
+.lock-content {
+  text-align: center;
+  z-index: 10;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.seal-icon {
+  font-size: 4rem;
+  animation: pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #ff69b4);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px #ff69b4); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 40px #ff1493); }
+}
+
+.lock-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  color: #fff;
+  text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493; }
+  50% { text-shadow: 0 0 50px #ff69b4, 0 0 100px #ff1493, 0 0 150px #c71585; }
+}
+
+.lock-subtitle {
+  font-size: 1.1rem;
+  color: #ffb6c1;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+/* Hold Button */
+.hold-btn {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hold-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ff69b4 var(--progress, 0deg),
+    #2a0040 var(--progress, 0deg)
+  );
+  padding: 6px;
+}
+
+.hold-progress::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #1a0030;
+}
+
+.hold-inner {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #3d0060, #1a0030);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px solid #ff69b440;
+  transition: all 0.3s;
+  box-shadow: 0 0 30px #ff69b440 inset;
+}
+
+.hold-btn.holding .hold-inner {
+  background: radial-gradient(circle at 30% 30%, #5a0090, #2a0050);
+  box-shadow: 0 0 50px #ff69b480 inset;
+}
+
+.hold-heart {
+  font-size: 2rem;
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+
+.hold-btn.holding .hold-heart {
+  animation: heartbeat-fast 0.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat-fast {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.hold-text {
+  font-size: 0.85rem;
+  color: #ffb6c1;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hint-text {
+  font-size: 0.85rem;
+  color: #ff69b490;
+  letter-spacing: 0.05em;
+}
+
+/* Floating hearts background */
+.lock-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, #ff69b410 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, #9b59b610 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #ff149310 0%, transparent 70%);
+  pointer-events: none;
+}

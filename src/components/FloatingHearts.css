@@ -1,0 +1,37 @@
+.floating-hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -50px;
+  animation: floatHeart linear forwards;
+  user-select: none;
+}
+
+@keyframes floatHeart {
+  0% {
+    bottom: -50px;
+    transform: translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(10px) scale(1);
+  }
+  50% {
+    transform: translateX(-15px) rotate(15deg) scale(1.1);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    bottom: 110vh;
+    transform: translateX(5px) rotate(-10deg) scale(0.9);
+    opacity: 0;
+  }
+}

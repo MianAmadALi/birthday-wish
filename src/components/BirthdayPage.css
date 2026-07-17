@@ -1,0 +1,195 @@
+.birthday-page {
+  min-height: 100vh;
+  background: #0a0010;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #2a0045 0%, #0a0010 70%);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+.hero.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-star {
+  position: absolute;
+  color: #ff69b4;
+  font-size: 0.8rem;
+  opacity: 0;
+  animation: starFade 3s ease-in-out infinite;
+}
+
+@keyframes starFade {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 0.8; transform: scale(1) rotate(180deg); }
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 10;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-badge {
+  background: linear-gradient(135deg, #ff69b430, #9b59b630);
+  border: 1px solid #ff69b450;
+  border-radius: 50px;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  color: #ffb6c1;
+  letter-spacing: 0.1em;
+  animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 #ff69b420; }
+  50% { box-shadow: 0 0 0 15px transparent; }
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.title-line {
+  display: block;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: #fff;
+  line-height: 1.1;
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+.title-line:nth-child(1) { animation-delay: 0.3s; }
+.title-line:nth-child(2) { animation-delay: 0.6s; }
+.title-line:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.birthday-text {
+  background: linear-gradient(135deg, #ff69b4, #ff1493, #c71585);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: clamp(3.5rem, 12vw, 7rem) !important;
+  text-shadow: none;
+  filter: drop-shadow(0 0 30px #ff69b4);
+}
+
+.name-text {
+  color: #ffb6c1;
+  text-shadow: 0 0 30px #ff69b4;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: #ffb6c180;
+  max-width: 500px;
+  line-height: 1.7;
+  animation: fadeInUp 1s ease 1.2s forwards;
+  opacity: 0;
+}
+
+.scroll-hint {
+  color: #ff69b4;
+  font-size: 0.85rem;
+  animation: bounce 2s ease-in-out infinite, fadeInUp 1s ease 1.5s forwards;
+  opacity: 0;
+  letter-spacing: 0.1em;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Balloons */
+.balloons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -50px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { bottom: -50px; opacity: 1; transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(20px) rotate(10deg); }
+  100% { bottom: 110%; opacity: 0; transform: translateX(-10px) rotate(-5deg); }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: linear-gradient(to top, #1a0030, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-hearts {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.footer-heart {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.footer-heart:nth-child(2) { animation-delay: 0.2s; }
+.footer-heart:nth-child(3) { animation-delay: 0.4s; }
+.footer-heart:nth-child(4) { animation-delay: 0.6s; }
+.footer-heart:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.footer-text {
+  color: #ffb6c1;
+  font-size: 1rem;
+}
+
+.footer-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #ff69b4;
+  text-shadow: 0 0 20px #ff69b4;
+}

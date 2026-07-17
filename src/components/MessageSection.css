@@ -1,0 +1,271 @@
+.message-section {
+  padding: 5rem 2rem 6rem;
+  text-align: center;
+  background: linear-gradient(180deg, #0a0010 0%, #160028 50%, #0a0010 100%);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  position: relative;
+}
+.message-section.visible { opacity: 1; transform: translateY(0); }
+
+.section-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  color: #fff;
+  text-shadow: 0 0 30px #ff69b4;
+  margin-bottom: 3rem;
+}
+
+/* ── ENVELOPES ROW ── */
+.envelopes-row {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+/* ── ENVELOPE CARD ── */
+.envelope-card {
+  width: 260px;
+  cursor: pointer;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0s;
+  filter: drop-shadow(0 8px 30px color-mix(in srgb, var(--ec) 25%, transparent));
+}
+.envelope-card.card-visible {
+  animation: envAppear 0.7s ease forwards;
+}
+@keyframes envAppear {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.envelope-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  filter: drop-shadow(0 20px 50px color-mix(in srgb, var(--ec) 50%, transparent));
+}
+
+/* Flap (top triangle) */
+.env-flap {
+  width: 260px;
+  height: 100px;
+  overflow: hidden;
+  position: relative;
+}
+.env-flap-inner {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 100px solid var(--ec);
+  filter: brightness(0.75);
+  transition: border-top-color 0.3s ease;
+}
+.envelope-card:hover .env-flap-inner {
+  border-top-color: color-mix(in srgb, var(--ec) 120%, #fff);
+}
+
+/* Body */
+.env-body {
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--ec) 15%, #1a0030),
+    #120020
+  );
+  border: 1.5px solid color-mix(in srgb, var(--ec) 40%, transparent);
+  border-top: none;
+  padding: 1.2rem 1.4rem 1rem;
+  position: relative;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.env-stamp {
+  position: absolute;
+  top: 10px; right: 12px;
+  width: 36px; height: 36px;
+  background: color-mix(in srgb, var(--ec) 20%, #1a0030);
+  border: 1.5px solid color-mix(in srgb, var(--ec) 60%, transparent);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+
+.env-lines { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.env-line {
+  height: 2px;
+  background: color-mix(in srgb, var(--ec) 30%, transparent);
+  border-radius: 1px;
+}
+.env-line.short { width: 60%; }
+
+.env-to, .env-from {
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--ec) 80%, #fff);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.env-from { color: color-mix(in srgb, var(--ec) 60%, #fff); font-weight: 400; }
+
+/* Fold lines */
+.env-fold-left, .env-fold-right {
+  position: absolute;
+  bottom: 138px;
+  width: 0; height: 0;
+  pointer-events: none;
+}
+.env-fold-left {
+  left: 0;
+  border-bottom: 120px solid transparent;
+  border-left: 130px solid color-mix(in srgb, var(--ec) 20%, #1a0030);
+}
+.env-fold-right {
+  right: 0;
+  border-bottom: 120px solid transparent;
+  border-right: 130px solid color-mix(in srgb, var(--ec) 20%, #1a0030);
+}
+
+/* Label below envelope */
+.env-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 1rem;
+}
+.env-label span:first-child {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.15rem;
+  color: var(--ec);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--ec) 50%, transparent);
+}
+.env-open-hint {
+  font-size: 0.72rem !important;
+  color: #ffffff50 !important;
+  text-shadow: none !important;
+  letter-spacing: 0.05em;
+  animation: hintBlink 2s ease-in-out infinite;
+}
+@keyframes hintBlink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+/* ── LETTER MODAL ── */
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 0, 15, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: overlayIn 0.3s ease;
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.letter-modal {
+  background: linear-gradient(160deg, #1e0035, #0e0018);
+  border: 1.5px solid #ff69b440;
+  border-radius: 24px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  box-shadow: 0 0 80px #ff69b430, 0 40px 100px #00000080;
+  animation: letterOpen 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: scale(0.85) translateY(20px);
+}
+@keyframes letterOpen {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.letter-close {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+  background: #ff69b420;
+  border: 1px solid #ff69b440;
+  color: #ff69b4;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease;
+}
+.letter-close:hover { background: #ff69b440; }
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.letter-stamp-big {
+  font-size: 3rem;
+  animation: stampBounce 1.5s ease-in-out infinite;
+}
+@keyframes stampBounce {
+  0%, 100% { transform: scale(1) rotate(-5deg); }
+  50%       { transform: scale(1.1) rotate(5deg); }
+}
+.letter-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  color: var(--lc, #ff69b4);
+  text-shadow: 0 0 20px var(--lc, #ff69b4);
+}
+.letter-divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lc, #ff69b4), transparent);
+  margin: 0.3rem auto 0;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 0 0.5rem;
+}
+.letter-para {
+  color: #ffb6c1cc;
+  font-size: 0.95rem;
+  line-height: 1.95;
+  font-weight: 300;
+  white-space: pre-line;
+}
+
+.letter-footer {
+  margin-top: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #ff69b420;
+}
+.letter-seal {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 10px #ff69b4);
+}
+.letter-footer-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.1rem;
+  color: #ff69b4;
+  opacity: 0.8;
+}
