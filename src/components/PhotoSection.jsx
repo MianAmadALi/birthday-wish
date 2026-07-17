@@ -8,15 +8,15 @@ const memories = [
     title: 'Pehli Baar',
     caption: 'Jab pehli baar mile the — woh lamha hamesha yaad rahega',
     color: '#ff69b4',
-    detail: 'Tumse milna zindagi ka sabse khoobsurat waqia tha. Woh muskurahatt, woh aankhein — sab yaad hai mujhe. 💕',
+    detail: 'Aapse milna zindagi ka sabse khoobsurat waqia tha. Woh muskurahatt, woh aankhein — sab yaad hai mujhe. 💕',
   },
   {
     id: 1,
     emoji: '💑',
     title: 'Saath Mein',
-    caption: 'Har khushi, har gham — tum mere saath rahe',
+    caption: 'Har khushi, har gham — aap mere saath rahe',
     color: '#9b59b6',
-    detail: 'Tumhara saath hona meri taaqat hai. Har pal tumhare saath bitaana chahta hun. Hamesha. 🌸',
+    detail: 'Aapka saath hona meri taaqat hai. Har pal aapke saath bitaana chahta hun. Hamesha. 🌸',
   },
   {
     id: 2,
@@ -24,31 +24,15 @@ const memories = [
     title: 'Raaton Ko',
     caption: 'Late night baatein, jo sirf hum dono jaante hain',
     color: '#3498db',
-    detail: 'Wo raatein jo sirf hamare liye thi — baatein, hansi, aur woh sukoon jo sirf tumse milta hai. ✨',
+    detail: 'Wo raatein jo sirf hamare liye thi — baatein, hansi, aur woh sukoon jo sirf aapse milta hai. ✨',
   },
   {
     id: 3,
-    emoji: '☀️',
-    title: 'Subah Ka Noor',
-    caption: 'Tumhari hansi meri subah roshan karti hai',
-    color: '#ffd700',
-    detail: 'Tumhari hansi duniya ki sabse pyari awaaz hai. Har subah tumhara sochna hi meri dua hai. 💛',
-  },
-  {
-    id: 4,
-    emoji: '💌',
-    title: 'Unsaid Words',
-    caption: 'Jo keh na saka, woh sab tumhare naam',
-    color: '#e74c3c',
-    detail: 'Kuch alfaaz hote hain jo zuban tak nahi aate — lekin dil mein hamesha rehte hain. Sirf tumhare liye. 💖',
-  },
-  {
-    id: 5,
     emoji: '🎆',
     title: 'Hamesha',
-    caption: 'Aaj se agle janm tak — hamesha tumhara',
+    caption: 'Aaj se agle janm tak — hamesha aapka',
     color: '#ff6b6b',
-    detail: 'Is janm mein nahi, agle janm mein bhi — main tumhara hi rahun ga. Happy Birthday Meri Jaan. 🎂💖',
+    detail: 'Is janm mein nahi, agle janm mein bhi — main aapka hi rahun ga. Happy Birthday Meri Jaan. 🎂💖',
   },
 ]
 
@@ -79,7 +63,7 @@ export default function PhotoSection() {
     <section ref={sectionRef} className={`photo-section ${visible ? 'visible' : ''}`}>
       <div className="section-label">🌸 Memories</div>
       <h2 className="section-title">Hamare Lamhe</h2>
-      <p className="section-sub">Har card par click karo 💕</p>
+      <p className="section-sub">Har card par click karein 💕</p>
 
       <div className="memories-grid">
         {memories.map((mem, i) => (

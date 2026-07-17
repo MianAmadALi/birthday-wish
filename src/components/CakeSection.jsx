@@ -161,8 +161,8 @@ export default function CakeSection() {
           <div className="wish-emoji-row">🎉 🎂 🎊 💖 🎁 ✨</div>
           <h3 className="wish-heading">Mubarak Ho Meri Jaan!</h3>
           <p className="wish-message">
-            Tumhari tamam duaen qubool hon 🌹<br />
-            Allah tumhe dono jahaan ki khushiyaan de 💫<br />
+            Aapki tamam duaen qubool hon 🌹<br />
+            Allah aapko dono jahaan ki khushiyaan de 💫<br />
             <span>Happy Birthday 💖</span>
           </p>
         </div>

@@ -4,16 +4,16 @@ import './MessageSection.css'
 const notes = [
   {
     id: 0,
-    from: 'Tumhara',
+    from: 'Aapka',
     title: 'Meri Pyari Jaan 💖',
-    preview: 'Ek khaas paigham sirf tumhare liye...',
-    message: `Aaj tera janam din hai, aur main chahta hun ke tu jaane ke tu meri zindagi ka sabse khoobsurat hissa hai.
+    preview: 'Ek khaas paigham sirf aapke liye...',
+    message: `Aaj aapka janam din hai, aur main chahta hun ke aap jaanein ke aap meri zindagi ka sabse khoobsurat hissa hain.
 
-Teri muskurahatt mere liye sab kuch hai. Tum jo bhi ho, jo bhi karo — mujhe tumse pyaar hai.
+Aapki muskurahatt mere liye sab kuch hai. Aap jo bhi hain, jo bhi karein — mujhe aapse pyaar hai.
 
-Allah tumhe khushiyan de, sehat de, kamiyabi de. Tumhari har dua qubool ho. 🌹
+Allah aapko khushiyan de, sehat de, kamiyabi de. Aapki har dua qubool ho. 🌹
 
-Hamesha tumhara, hamesha saath. 💕`,
+Hamesha aapka, hamesha saath. 💕`,
     color: '#ff69b4',
     stamp: '💌',
   },
@@ -21,14 +21,14 @@ Hamesha tumhara, hamesha saath. 💕`,
     id: 1,
     from: 'Dil Se',
     title: 'Meri Tamana ✨',
-    preview: 'Tumhare liye dua aur pyaar...',
-    message: `Tumhari zindagi phoolon ki tarah mehke aur chamkti rahe hamesha.
+    preview: 'Aapke liye dua aur pyaar...',
+    message: `Aapki zindagi phoolon ki tarah mehke aur chamkti rahe hamesha.
 
-Is dunya mein bahut log hain, lekin tum meri nazar mein sab se alag ho. Tumhara hona meri duniya ko roshan karta hai — har roz, har lamha. 🌸
+Is dunya mein bahut log hain, lekin aap meri nazar mein sab se alag hain. Aapka hona meri duniya ko roshan karta hai — har roz, har lamha. 🌸
 
-Chahe koi bhi waqt aye, main tumhare saath hun. Tumhari tamam khwahishaat poori hon.
+Chahe koi bhi waqt aye, main aapke saath hun. Aapki tamam khwahishaat poori hon.
 
-Happy Birthday meri jaan — tum deserve karti ho duniya ki tamam khushiyan! 🎂💖`,
+Happy Birthday meri jaan — aap deserve karti hain duniya ki tamam khushiyan! 🎂💖`,
     color: '#9b59b6',
     stamp: '💝',
   },
@@ -88,7 +88,7 @@ export default function MessageSection() {
 
             <div className="env-label">
               <span>{note.title}</span>
-              <span className="env-open-hint">Click to open 💕</span>
+              <span className="env-open-hint">Click karein to open 💕</span>
             </div>
           </div>
         ))}

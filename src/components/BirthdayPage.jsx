@@ -46,7 +46,7 @@ export default function BirthdayPage() {
             <span className="title-line name-text">Meri Jaan 💖</span>
           </h1>
           <p className="hero-subtitle">
-            Aaj ka din sirf tumhara hai — bilkul tumhari tarah khaas ✨
+            Aaj ka din sirf aapka hai — bilkul aapki tarah khaas ✨
           </p>
           <div className="scroll-hint">Neeche scroll karo 👇</div>
         </div>
